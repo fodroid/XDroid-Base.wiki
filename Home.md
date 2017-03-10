@@ -1,3 +1,4 @@
+<a name="1"></a>
 # Welcome to the XDroid-Base wiki!
 
 `XDroid-Base`包含了`XDroid`的基本功能，可作为一个简单的开发框架，包含开发中常用的一些快速开发类。
@@ -73,4 +74,157 @@ allprojects {
 dependencies {
 	        compile 'com.github.fodroid:XDroid-Base:v1.3'
 }
+```
+
+<a name="2"></a>
+# Base篇
+
+### 简单的ListView Adapter
+
+> 即只有一个viewType的Adapter，这时只需要继承`SimpleListAdapter`
+
+```java
+public class AListAdapter extends SimpleListAdapter<String, AListAdapter.ViewHolder> {
+
+
+    public AListAdapter(Context context) {
+        super(context);
+    }
+
+    @Override
+    protected ViewHolder newViewHolder(View convertView) {
+        return new ViewHolder(convertView);
+    }
+
+    @Override
+    protected int getLayoutId() {
+        return R.layout.item_single;
+    }
+
+    @Override
+    protected void onBindViewHolder(ViewHolder holder, String item, int position) {
+
+    }
+
+    public static class ViewHolder {
+
+        public ViewHolder(View convertView) {
+
+        }
+    }
+}
+
+```
+
+### 复杂的ListView Adapter
+
+> 即具有多个viewType的Adapter，这时只需要继承`XListAdapter`
+
+```java
+public class CListAdapter extends XListAdapter<String> {
+
+    public CListAdapter(Context context) {
+        super(context);
+    }
+
+    @Override
+    public View getView(int position, View convertView, ViewGroup parent) {
+        String item = data.get(position);
+        CListAdapter.ViewHolder holder = null;
+
+        if (convertView == null) {
+            convertView = View.inflate(context, R.layout.item_single, null);
+            holder = new ViewHolder(convertView);
+
+            convertView.setTag(holder);
+        } else {
+            holder = (ViewHolder) convertView.getTag();
+        }
+        return convertView;
+    }
+
+    public static class ViewHolder {
+
+        public ViewHolder(View convertView) {
+           
+        }
+    }
+}
+
+```
+
+### 简单的RecyclerView的Adapter
+
+> 即具有一个viewType的Adapter，此时可继承`SimpleRecAdapter`
+
+```java
+public class BRecAdapter extends SimpleRecAdapter<String, BRecAdapter.ViewHolder> {
+
+    public BRecAdapter(Context context) {
+        super(context);
+    }
+
+    @Override
+    public ViewHolder newViewHolder(View itemView) {
+        return new ViewHolder(itemView);
+    }
+
+    @Override
+    public int getLayoutId() {
+        return R.layout.item_single;
+    }
+
+    @Override
+    public void onBindViewHolder(final ViewHolder holder, final int position) {
+        holder.itemView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (getSimpleItemClick() != null) {
+                    getSimpleItemClick().onItemClick(position, data.get(position), 0, holder);
+                }
+            }
+        });
+    }
+
+    public static class ViewHolder extends RecyclerView.ViewHolder {
+
+        public ViewHolder(View itemView) {
+            super(itemView);
+        }
+    }
+}
+
+```
+
+### 复杂的RecyclerView的Adapter
+
+> 即具有多个viewType的Adapter，此时可继承`RecyclerAdapter`
+
+```java
+public class DRecAdapter extends XRecyclerAdapter<String,DRecAdapter.ViewHolder> {
+
+
+    public DRecAdapter(Context context) {
+        super(context);
+    }
+
+    @Override
+    public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_single, parent, false);
+        return new ViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(ViewHolder holder, int position) {
+
+    }
+
+    public static class ViewHolder extends RecyclerView.ViewHolder {
+
+        public ViewHolder(View itemView) {
+            super(itemView);
+        }
+    }
+}
+
 ```
