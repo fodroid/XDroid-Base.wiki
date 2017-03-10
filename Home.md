@@ -322,7 +322,7 @@ public class GlideLoader implements ILoader{
 ILFactory.setILoader(loader);
 ```
 <a name="4"></a>
-## Router篇
+# Router篇
 
 ### 普通的UI跳转
 
@@ -392,7 +392,7 @@ Router.newIntent(context)
 ```
 
 <a name="5"></a>
-## Cache篇
+# Cache篇
 
 XDroid定义了`ICache`接口
 
@@ -450,3 +450,42 @@ void clear();
 ### 自定义缓存
 
 自定义缓存只需要实现`ICache`即可。
+
+<a name="6"></a>
+# Kit篇
+
+### *Codec*加密工具类
+
+`Codec`加密工具类囊括了几乎所有常用的加密算法，包括MD5、SHA、AES、DES、RSA等，具体操作可以阅读源码发现，这里不再赘述。
+
+### *Kits*工具类
+
+* 框架不再采用常见的堆工具类的方式，而是将所有常用的方法进行分类，聚合为一个类文件，实现了最大程度的精简。
+* 工具类中包括Package（包管理）、Dimens（尺寸）、Random（随机数）、File（文件操作）、IO（IO操作）、Date(时间)、NetWork（网络）、Empty（空检测）、PatternMatcher（正则）等几个子分类。
+* 工具类中内置了很多很靠谱的实现，如文件的md5等，还有更多彩蛋可以阅读相关源码。
+
+### *ToastManager*工具类
+
+`ToastManager`工具类可以方便的处理toast，避免长时间显示toast。
+
+<a name="7"></a>
+# Log篇
+
+框架对log进行了美化输出，目前支持：
+
+* text
+* json
+* xml
+* throwable
+
+具体的可调用：
+
+```java
+XLog.json(json)	//格式化json并输出
+```
+其他使用类似。
+
+<a name="8"></a>
+## XDroidBaseConf篇
+
+*XDroidBaseConf*目前支持log、cache、router、imageloader几个部分的配置。
